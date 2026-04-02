@@ -6,1067 +6,325 @@ import {
   Heading,
   Text,
   Button,
-  Grid,
   VStack,
   HStack,
   Icon,
   SimpleGrid,
-  Link,
+  Grid,
 } from "@chakra-ui/react";
 import { motion } from "framer-motion";
-import {
-  IoCheckmarkCircle,
-  IoSparkles,
-  IoShieldCheckmark,
-  IoPeople,
-  IoTrendingUp,
-  IoChatbubbles,
-  IoMail,
-  IoLogoLinkedin,
-  IoLogoTwitter,
-} from "react-icons/io5";
-import {
-  BsArrowRight,
-  BsGraphUpArrow,
-  BsPerson,
-  BsBriefcase,
-  BsBook,
-  BsMegaphone,
-  BsCode,
-} from "react-icons/bs";
-import {
-  FiTarget,
-  FiRepeat,
-  FiUserCheck,
-  FiMessageCircle,
-} from "react-icons/fi";
-import { HiOutlineAcademicCap } from "react-icons/hi";
+import { IoCheckmarkCircle, IoCloseCircle } from "react-icons/io5";
+import { BsArrowRight } from "react-icons/bs";
 
 const MotionBox = motion.create(Box);
 const MotionVStack = motion.create(VStack);
 
-// Premium color palette
-const colors = {
-  navy: "#0A1A2F",
-  gold: "#D4AF37",
-  white: "#FFFFFF",
-  softGray: "#F6F7F9",
-  darkGray: "#1a1a2e",
-};
-
 const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6 },
+    transition: { duration: 0.5, ease: "easeOut" },
   },
 };
 
-const fadeInRight = {
-  hidden: { opacity: 0, x: 60 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.8 },
-  },
-};
-
-const staggerContainer = {
+const stagger = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
   },
 };
 
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5 },
-  },
-};
+const CAL_LINK = "#book"; // Replace with your actual booking link
 
 export default function LandingPage() {
   return (
-    <Box bg={colors.white} overflowX="hidden">
-      {/* ═══════════════════════════════════════════════════════════════════
-          HERO SECTION — Premium SaaS + Agency Feel (2-Column)
-      ═══════════════════════════════════════════════════════════════════ */}
+    <Box bg="#fafafa" overflowX="hidden">
+      {/* ────────────────────────────────────────────
+          HERO
+      ──────────────────────────────────────────── */}
       <Box
-        position="relative"
+        as="section"
         minH="100vh"
         display="flex"
         alignItems="center"
-        pt={{ base: 24, lg: 32 }}
-        pb={{ base: 24, lg: 32 }}
-        overflow="hidden"
+        bg="white"
+        py={{ base: 24, lg: 0 }}
       >
-        {/* Subtle gradient background */}
-        <Box
-          position="absolute"
-          inset={0}
-          bg={`linear-gradient(135deg, ${colors.softGray} 0%, ${colors.white} 50%, #f0f4ff 100%)`}
-          zIndex={0}
-        />
-
-        {/* Soft glow effects */}
-        <Box
-          position="absolute"
-          top="-10%"
-          right="10%"
-          w="600px"
-          h="600px"
-          bg={`radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%)`}
-          zIndex={0}
-        />
-        <Box
-          position="absolute"
-          bottom="-20%"
-          left="-5%"
-          w="500px"
-          h="500px"
-          bg={`radial-gradient(circle, rgba(10, 26, 47, 0.05) 0%, transparent 70%)`}
-          zIndex={0}
-        />
-
-        <Container
-          maxW="1400px"
-          px={{ base: 6, md: 12, lg: 16 }}
-          position="relative"
-          zIndex={1}
-        >
-          <Grid
-            templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
-            gap={{ base: 12, lg: 16 }}
-            alignItems="center"
-          >
-            {/* Left Column — Headlines & CTAs */}
-            <MotionVStack
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-              spacing={8}
-              align={{ base: "center", lg: "start" }}
-              textAlign={{ base: "center", lg: "left" }}
-            >
-              {/* Badge */}
-              <MotionBox variants={fadeInUp}>
-                <HStack
-                  spacing={2}
-                  bg={colors.navy}
-                  color={colors.white}
-                  px={5}
-                  py={2.5}
-                  rounded="full"
-                  fontSize="sm"
-                  fontWeight="semibold"
-                >
-                  <Icon as={IoSparkles} color={colors.gold} />
-                  <Text>Skool Lead Acquisition Agency</Text>
-                </HStack>
-              </MotionBox>
-
-              {/* Headline */}
-              <MotionBox variants={fadeInUp}>
-                <Heading
-                  as="h1"
-                  fontSize={{ base: "4xl", md: "5xl", lg: "5xl", xl: "6xl" }}
-                  fontWeight="800"
-                  lineHeight="1.1"
-                  letterSpacing="-0.02em"
-                  color={colors.navy}
-                >
-                  Turn Skool Communities Into
-                  <br />
-                  <Box as="span" color={colors.gold}>
-                    Your Best Clients
-                  </Box>
-                </Heading>
-              </MotionBox>
-
-              {/* Subheadline */}
-              <MotionBox variants={fadeInUp}>
-                <Text
-                  fontSize={{ base: "lg", md: "xl" }}
-                  color="gray.600"
-                  lineHeight="1.8"
-                  maxW="540px"
-                  opacity={0.85}
-                >
-                  We find high-intent buyers inside Skool communities, send
-                  AI-personalized DMs, and book qualified calls on your calendar
-                  — so you can focus on closing.
-                </Text>
-              </MotionBox>
-
-              {/* CTAs */}
-              <MotionBox variants={fadeInUp} pt={4}>
-                <VStack spacing={4} align={{ base: "center", lg: "start" }}>
-                  <Button
-                    size="lg"
-                    h={16}
-                    px={10}
-                    bg={`linear-gradient(135deg, ${colors.navy} 0%, #1e3a5f 100%)`}
-                    color={colors.white}
-                    fontSize="lg"
-                    fontWeight="bold"
-                    rounded="full"
-                    _hover={{
-                      transform: "translateY(-3px)",
-                      boxShadow: `0 20px 40px rgba(10, 26, 47, 0.25)`,
-                    }}
-                    transition="all 0.3s"
-                    boxShadow="0 10px 30px rgba(10, 26, 47, 0.15)"
-                    rightIcon={<BsArrowRight />}
-                  >
-                    Book a Strategy Call
-                  </Button>
-                  <Link
-                    fontSize="sm"
-                    color="gray.500"
-                    fontWeight="medium"
-                    _hover={{ color: colors.gold }}
-                  >
-                    See how it works →
-                  </Link>
-                </VStack>
-              </MotionBox>
-            </MotionVStack>
-
-            {/* Right Column — DM Pipeline Visualization */}
-            <MotionBox
-              initial="hidden"
-              animate="visible"
-              variants={fadeInRight}
-            >
-              <Box
-                position="relative"
-                bg={colors.white}
-                rounded="3xl"
-                p={8}
-                boxShadow="0 40px 80px rgba(10, 26, 47, 0.12)"
-                border="1px solid"
-                borderColor="gray.100"
-              >
-                {/* Glow behind */}
-                <Box
-                  position="absolute"
-                  top="-20px"
-                  right="-20px"
-                  w="200px"
-                  h="200px"
-                  bg={`radial-gradient(circle, ${colors.gold}20 0%, transparent 70%)`}
-                  zIndex={0}
-                />
-
-                {/* Header */}
-                <HStack mb={6} position="relative" zIndex={1}>
-                  <Box w={3} h={3} rounded="full" bg="red.400" />
-                  <Box w={3} h={3} rounded="full" bg="yellow.400" />
-                  <Box w={3} h={3} rounded="full" bg="green.400" />
-                  <Text
-                    ml={4}
-                    fontSize="sm"
-                    fontWeight="medium"
-                    color="gray.500"
-                  >
-                    DM Pipeline Dashboard
-                  </Text>
-                </HStack>
-
-                {/* Pipeline visualization */}
-                <VStack spacing={4} position="relative" zIndex={1}>
-                  {[
-                    {
-                      label: "Prospects Identified",
-                      value: "2,847",
-                      color: "blue.500",
-                      width: "100%",
-                    },
-                    {
-                      label: "DMs Sent",
-                      value: "1,423",
-                      color: "purple.500",
-                      width: "85%",
-                    },
-                    {
-                      label: "Replies Received",
-                      value: "312",
-                      color: "green.500",
-                      width: "60%",
-                    },
-                    {
-                      label: "Calls Booked",
-                      value: "47",
-                      color: colors.gold,
-                      width: "35%",
-                    },
-                  ].map((item, index) => (
-                    <Box key={index} w="full">
-                      <HStack justify="space-between" mb={2}>
-                        <Text
-                          fontSize="sm"
-                          fontWeight="medium"
-                          color="gray.600"
-                        >
-                          {item.label}
-                        </Text>
-                        <Text
-                          fontSize="sm"
-                          fontWeight="bold"
-                          color={colors.navy}
-                        >
-                          {item.value}
-                        </Text>
-                      </HStack>
-                      <Box
-                        w="full"
-                        h={3}
-                        bg="gray.100"
-                        rounded="full"
-                        overflow="hidden"
-                      >
-                        <MotionBox
-                          initial={{ width: 0 }}
-                          animate={{ width: item.width }}
-                          transition={{ duration: 1, delay: 0.5 + index * 0.2 }}
-                          h="full"
-                          bg={item.color}
-                          rounded="full"
-                        />
-                      </Box>
-                    </Box>
-                  ))}
-                </VStack>
-
-                {/* Bottom stats */}
-                <HStack
-                  mt={8}
-                  pt={6}
-                  borderTop="1px solid"
-                  borderColor="gray.100"
-                  justify="space-between"
-                >
-                  <VStack spacing={0} align="start">
-                    <Text fontSize="2xl" fontWeight="800" color={colors.navy}>
-                      32%
-                    </Text>
-                    <Text fontSize="xs" color="gray.500">
-                      Reply Rate
-                    </Text>
-                  </VStack>
-                  <VStack spacing={0} align="center">
-                    <Text fontSize="2xl" fontWeight="800" color={colors.gold}>
-                      $47K
-                    </Text>
-                    <Text fontSize="xs" color="gray.500">
-                      Pipeline Value
-                    </Text>
-                  </VStack>
-                  <VStack spacing={0} align="end">
-                    <Text fontSize="2xl" fontWeight="800" color="green.500">
-                      15x
-                    </Text>
-                    <Text fontSize="xs" color="gray.500">
-                      ROI
-                    </Text>
-                  </VStack>
-                </HStack>
-              </Box>
-            </MotionBox>
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          WHY SKOOL IS UNDERRATED — 3 Horizontal Cards
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={{ base: 24, lg: 32 }} bg={colors.white}>
-        <Container maxW="1200px" px={{ base: 6, md: 12 }}>
+        <Container maxW="700px" px={{ base: 6, md: 8 }}>
           <MotionVStack
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            spacing={16}
+            animate="visible"
+            variants={stagger}
+            spacing={8}
+            align="center"
+            textAlign="center"
           >
-            {/* Section header */}
-            <MotionBox
-              variants={fadeInUp}
-              textAlign="center"
-              maxW="3xl"
-              mx="auto"
-            >
-              <Text
-                fontSize="sm"
-                fontWeight="bold"
-                color={colors.gold}
-                textTransform="uppercase"
-                letterSpacing="widest"
-                mb={4}
-              >
-                The Opportunity
-              </Text>
+            <MotionBox variants={fadeInUp}>
               <Heading
-                as="h2"
-                fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+                as="h1"
+                fontSize={{ base: "36px", md: "52px", lg: "60px" }}
                 fontWeight="800"
-                color={colors.navy}
-                lineHeight="1.2"
+                lineHeight="1.08"
+                letterSpacing="-0.025em"
+                color="#111"
               >
-                Why Skool Is the Most{" "}
-                <Box as="span" color={colors.gold}>
-                  Underrated
-                </Box>{" "}
-                Lead Source
+                Get 10–30 Qualified Sales Calls Per Month From Skool
               </Heading>
             </MotionBox>
 
-            {/* 3 Cards */}
-            <Grid
-              templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }}
-              gap={8}
-              w="full"
-            >
-              {[
-                {
-                  icon: IoPeople,
-                  title: "Pre-Qualified Buyers",
-                  description:
-                    "Skool members pay $29-$299/mo to learn. They're serious, invested, and actively looking for solutions.",
-                },
-                {
-                  icon: IoTrendingUp,
-                  title: "Zero Competition",
-                  description:
-                    "While everyone fights over cold email and LinkedIn, Skool communities remain virtually untapped.",
-                },
-                {
-                  icon: IoChatbubbles,
-                  title: "Warm Conversations",
-                  description:
-                    "DMs inside communities feel natural. No spam filters. No gatekeepers. Just direct access to decision-makers.",
-                },
-              ].map((item, index) => (
-                <MotionBox key={index} variants={fadeInUp}>
-                  <Box
-                    bg={colors.white}
-                    rounded="2xl"
-                    p={8}
-                    h="full"
-                    border="1px solid"
-                    borderColor="gray.100"
-                    boxShadow="0 4px 20px rgba(0,0,0,0.04)"
-                    _hover={{
-                      boxShadow: "0 20px 40px rgba(0,0,0,0.08)",
-                      transform: "translateY(-4px)",
-                    }}
-                    transition="all 0.3s"
-                  >
-                    <Box
-                      w={16}
-                      h={16}
-                      rounded="full"
-                      bg={`${colors.gold}15`}
-                      display="flex"
-                      alignItems="center"
-                      justifyContent="center"
-                      mb={6}
-                    >
-                      <Icon as={item.icon} boxSize={7} color={colors.gold} />
-                    </Box>
-                    <Heading
-                      as="h3"
-                      fontSize="xl"
-                      fontWeight="bold"
-                      color={colors.navy}
-                      mb={3}
-                    >
-                      {item.title}
-                    </Heading>
-                    <Text color="gray.600" lineHeight="1.7">
-                      {item.description}
-                    </Text>
-                  </Box>
-                </MotionBox>
-              ))}
-            </Grid>
-          </MotionVStack>
-        </Container>
-      </Box>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          THE OPPORTUNITY — Big Visual Impact
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box
-        py={{ base: 24, lg: 32 }}
-        bg={colors.softGray}
-        position="relative"
-        overflow="hidden"
-      >
-        {/* Subtle gradient */}
-        <Box
-          position="absolute"
-          top="50%"
-          right="-10%"
-          transform="translateY(-50%)"
-          w="600px"
-          h="600px"
-          bg={`radial-gradient(circle, ${colors.gold}10 0%, transparent 60%)`}
-        />
-
-        <Container
-          maxW="1200px"
-          px={{ base: 6, md: 12 }}
-          position="relative"
-          zIndex={1}
-        >
-          <Grid
-            templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
-            gap={{ base: 12, lg: 20 }}
-            alignItems="center"
-          >
-            {/* Left — Text */}
-            <MotionVStack
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              spacing={8}
-              align="start"
-            >
-              <MotionBox variants={fadeInUp}>
-                <Text
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color={colors.gold}
-                  textTransform="uppercase"
-                  letterSpacing="widest"
-                >
-                  Massive Untapped Market
-                </Text>
-              </MotionBox>
-
-              <MotionBox variants={fadeInUp}>
-                <Heading
-                  as="h2"
-                  fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
-                  fontWeight="800"
-                  color={colors.navy}
-                  lineHeight="1.15"
-                >
-                  10,000+ Skool Communities.
-                  <br />
-                  <Box as="span" color={colors.gold}>
-                    500K+ Active Buyers.
-                  </Box>
-                </Heading>
-              </MotionBox>
-
-              <MotionBox variants={fadeInUp}>
-                <Text
-                  fontSize="lg"
-                  color="gray.600"
-                  lineHeight="1.8"
-                  maxW="500px"
-                >
-                  Every day, thousands of coaches, consultants, and course
-                  creators pay to be inside Skool communities. They&apos;re
-                  looking for solutions, tools, and partners. Most businesses
-                  have no idea how to reach them.
-                </Text>
-              </MotionBox>
-
-              <MotionBox variants={fadeInUp}>
-                <Text fontSize="xl" fontWeight="bold" color={colors.navy}>
-                  We do.
-                </Text>
-              </MotionBox>
-            </MotionVStack>
-
-            {/* Right — Growth Graph Visualization */}
-            <MotionBox
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInRight}
-            >
-              <Box
-                bg={colors.white}
-                rounded="3xl"
-                p={8}
-                boxShadow="0 30px 60px rgba(10, 26, 47, 0.1)"
-                border="1px solid"
-                borderColor="gray.100"
-                position="relative"
-                overflow="hidden"
-              >
-                {/* Graph header */}
-                <HStack justify="space-between" mb={8}>
-                  <Text fontWeight="bold" color={colors.navy}>
-                    Lead Growth
-                  </Text>
-                  <HStack spacing={4}>
-                    <HStack spacing={2}>
-                      <Box w={3} h={3} rounded="full" bg="blue.500" />
-                      <Text fontSize="xs" color="gray.500">
-                        Before
-                      </Text>
-                    </HStack>
-                    <HStack spacing={2}>
-                      <Box w={3} h={3} rounded="full" bg={colors.gold} />
-                      <Text fontSize="xs" color="gray.500">
-                        After
-                      </Text>
-                    </HStack>
-                  </HStack>
-                </HStack>
-
-                {/* Bar chart */}
-                <HStack spacing={4} align="end" h="200px">
-                  {[
-                    { before: 20, after: 45 },
-                    { before: 25, after: 60 },
-                    { before: 18, after: 75 },
-                    { before: 30, after: 90 },
-                    { before: 22, after: 100 },
-                    { before: 28, after: 85 },
-                  ].map((item, index) => (
-                    <VStack key={index} flex={1} spacing={2} align="center">
-                      <HStack spacing={1} align="end" h="180px">
-                        <MotionBox
-                          initial={{ height: 0 }}
-                          whileInView={{ height: `${item.before}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.8, delay: index * 0.1 }}
-                          w={4}
-                          bg="blue.200"
-                          rounded="t-md"
-                        />
-                        <MotionBox
-                          initial={{ height: 0 }}
-                          whileInView={{ height: `${item.after}%` }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: 0.8,
-                            delay: 0.3 + index * 0.1,
-                          }}
-                          w={4}
-                          bg={colors.gold}
-                          rounded="t-md"
-                        />
-                      </HStack>
-                      <Text fontSize="xs" color="gray.400">
-                        M{index + 1}
-                      </Text>
-                    </VStack>
-                  ))}
-                </HStack>
-
-                {/* Growth indicator */}
-                <HStack
-                  mt={6}
-                  pt={6}
-                  borderTop="1px solid"
-                  borderColor="gray.100"
-                  justify="center"
-                  spacing={3}
-                >
-                  <Icon as={BsGraphUpArrow} color="green.500" boxSize={5} />
-                  <Text fontWeight="bold" color="green.500" fontSize="lg">
-                    +340% Lead Growth
-                  </Text>
-                </HStack>
-              </Box>
-            </MotionBox>
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          HOW IT WORKS — 4-Step Process
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={{ base: 24, lg: 32 }} bg={colors.white}>
-        <Container maxW="1200px" px={{ base: 6, md: 12 }}>
-          <MotionVStack
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            spacing={16}
-          >
-            {/* Section header */}
-            <MotionBox
-              variants={fadeInUp}
-              textAlign="center"
-              maxW="3xl"
-              mx="auto"
-            >
+            <MotionBox variants={fadeInUp}>
               <Text
-                fontSize="sm"
-                fontWeight="bold"
-                color={colors.gold}
-                textTransform="uppercase"
-                letterSpacing="widest"
-                mb={4}
+                fontSize={{ base: "17px", md: "20px" }}
+                color="#555"
+                lineHeight="1.7"
+                maxW="560px"
               >
-                How It Works
+                We start conversations with high-intent buyers inside Skool and
+                turn them into booked calls on your calendar — no ads, no cold
+                email.
               </Text>
-              <Heading
-                as="h2"
-                fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
-                fontWeight="800"
-                color={colors.navy}
-                lineHeight="1.2"
-              >
-                From Zero to Booked Calls in 4 Steps
-              </Heading>
             </MotionBox>
 
-            {/* 4 Steps Grid */}
-            <Grid
-              templateColumns={{
-                base: "1fr",
-                md: "repeat(2, 1fr)",
-                lg: "repeat(4, 1fr)",
-              }}
-              gap={8}
-              w="full"
-              position="relative"
-            >
-              {/* Connector line (desktop only) */}
-              <Box
-                display={{ base: "none", lg: "block" }}
-                position="absolute"
-                top="80px"
-                left="12%"
-                right="12%"
-                h="2px"
-                bg="gray.100"
-                zIndex={0}
-              />
-
-              {[
-                {
-                  step: 1,
-                  icon: FiTarget,
-                  title: "Community Mapping",
-                  description:
-                    "We identify Skool communities filled with your ideal buyers.",
-                },
-                {
-                  step: 2,
-                  icon: FiMessageCircle,
-                  title: "AI Personalization",
-                  description:
-                    "Each DM references their profile, posts, and interests.",
-                },
-                {
-                  step: 3,
-                  icon: FiRepeat,
-                  title: "Smart Follow-Ups",
-                  description:
-                    "Automated sequences ensure no prospect slips away.",
-                },
-                {
-                  step: 4,
-                  icon: FiUserCheck,
-                  title: "Calls Booked",
-                  description:
-                    "Qualified leads land directly on your calendar.",
-                },
-              ].map((item, index) => (
-                <MotionBox
-                  key={index}
-                  variants={fadeInUp}
-                  position="relative"
-                  zIndex={1}
-                >
-                  <VStack
-                    spacing={6}
-                    textAlign="center"
-                    bg={colors.white}
-                    rounded="2xl"
-                    p={8}
-                    h="full"
-                    border="1px solid"
-                    borderColor="gray.100"
-                    _hover={{
-                      transform: "scale(1.03)",
-                      boxShadow: "0 20px 40px rgba(0,0,0,0.08)",
-                    }}
-                    transition="all 0.3s"
-                  >
-                    {/* Step number */}
-                    <Box
-                      w={16}
-                      h={16}
-                      rounded="full"
-                      bg={colors.navy}
-                      display="flex"
-                      alignItems="center"
-                      justifyContent="center"
-                      boxShadow="0 10px 20px rgba(10, 26, 47, 0.2)"
-                    >
-                      <Text
-                        fontSize="2xl"
-                        fontWeight="800"
-                        color={colors.white}
-                      >
-                        {item.step}
-                      </Text>
-                    </Box>
-
-                    {/* Icon */}
-                    <Icon as={item.icon} boxSize={8} color={colors.gold} />
-
-                    <Heading
-                      as="h3"
-                      fontSize="lg"
-                      fontWeight="bold"
-                      color={colors.navy}
-                    >
-                      {item.title}
-                    </Heading>
-                    <Text color="gray.600" fontSize="sm" lineHeight="1.7">
-                      {item.description}
-                    </Text>
-                  </VStack>
-                </MotionBox>
-              ))}
-            </Grid>
-          </MotionVStack>
-        </Container>
-      </Box>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          WHY SKOOL LEADS ARE HIGH QUALITY — Two Column
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={{ base: 24, lg: 32 }} bg={colors.softGray}>
-        <Container maxW="1200px" px={{ base: 6, md: 12 }}>
-          <Grid
-            templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
-            gap={{ base: 12, lg: 16 }}
-            alignItems="center"
-          >
-            {/* Left — Mockup */}
-            <MotionBox
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-            >
-              <Box
-                bg={colors.white}
-                rounded="3xl"
-                p={6}
-                boxShadow="0 30px 60px rgba(10, 26, 47, 0.1)"
-                border="1px solid"
-                borderColor="gray.100"
-              >
-                {/* Community list mockup */}
-                <Text fontWeight="bold" color={colors.navy} mb={4}>
-                  Target Communities
-                </Text>
-                <VStack spacing={3}>
-                  {[
-                    {
-                      name: "Coaching Business Mastery",
-                      members: "12.4K",
-                      growth: "+23%",
-                    },
-                    {
-                      name: "Agency Owners Network",
-                      members: "8.7K",
-                      growth: "+18%",
-                    },
-                    {
-                      name: "Course Creator Hub",
-                      members: "15.2K",
-                      growth: "+31%",
-                    },
-                    {
-                      name: "Consulting Pros",
-                      members: "6.3K",
-                      growth: "+15%",
-                    },
-                  ].map((community, index) => (
-                    <HStack
-                      key={index}
-                      w="full"
-                      p={4}
-                      bg={colors.softGray}
-                      rounded="xl"
-                      justify="space-between"
-                    >
-                      <HStack spacing={3}>
-                        <Box
-                          w={10}
-                          h={10}
-                          rounded="lg"
-                          bg={`${colors.gold}20`}
-                          display="flex"
-                          alignItems="center"
-                          justifyContent="center"
-                        >
-                          <Icon as={IoPeople} color={colors.gold} />
-                        </Box>
-                        <Box>
-                          <Text
-                            fontWeight="semibold"
-                            color={colors.navy}
-                            fontSize="sm"
-                          >
-                            {community.name}
-                          </Text>
-                          <Text fontSize="xs" color="gray.500">
-                            {community.members} members
-                          </Text>
-                        </Box>
-                      </HStack>
-                      <Text fontSize="sm" fontWeight="bold" color="green.500">
-                        {community.growth}
-                      </Text>
-                    </HStack>
-                  ))}
-                </VStack>
-              </Box>
-            </MotionBox>
-
-            {/* Right — Bullet points */}
-            <MotionVStack
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              spacing={8}
-              align="start"
-            >
-              <MotionBox variants={fadeInUp}>
-                <Text
-                  fontSize="sm"
+            <MotionBox variants={fadeInUp}>
+              <VStack spacing={3}>
+                <Button
+                  as="a"
+                  href={CAL_LINK}
+                  h={14}
+                  px={10}
+                  bg="#111"
+                  color="white"
+                  fontSize="md"
                   fontWeight="bold"
-                  color={colors.gold}
-                  textTransform="uppercase"
-                  letterSpacing="widest"
+                  rounded="xl"
+                  _hover={{
+                    bg: "#222",
+                    transform: "translateY(-2px)",
+                    boxShadow: "0 12px 24px rgba(0,0,0,0.12)",
+                  }}
+                  transition="all 0.2s"
+                  boxShadow="0 4px 12px rgba(0,0,0,0.08)"
+                  rightIcon={<BsArrowRight />}
                 >
-                  Quality Over Quantity
+                  Book a Call
+                </Button>
+                <Text fontSize="13px" color="#999">
+                  Takes 15 minutes · No pressure
                 </Text>
-              </MotionBox>
-
-              <MotionBox variants={fadeInUp}>
-                <Heading
-                  as="h2"
-                  fontSize={{ base: "2xl", md: "3xl", lg: "4xl" }}
-                  fontWeight="800"
-                  color={colors.navy}
-                  lineHeight="1.2"
-                >
-                  Why Skool Leads Convert at 3x the Rate
-                </Heading>
-              </MotionBox>
-
-              <VStack spacing={4} align="start" w="full">
-                {[
-                  "They already pay monthly to be in communities",
-                  "They're actively seeking growth solutions",
-                  "They trust recommendations from within the community",
-                  "No spam filters or gatekeepers blocking your message",
-                  "Higher response rates than cold email or LinkedIn",
-                  "Built-in social proof and credibility",
-                ].map((item, index) => (
-                  <MotionBox key={index} variants={fadeInUp}>
-                    <HStack spacing={4}>
-                      <Icon
-                        as={IoCheckmarkCircle}
-                        boxSize={6}
-                        color={colors.gold}
-                      />
-                      <Text fontSize="lg" color="gray.700">
-                        {item}
-                      </Text>
-                    </HStack>
-                  </MotionBox>
-                ))}
+                <Text fontSize="13px" color="#aaa" fontStyle="italic" mt={1}>
+                  Limited spots — currently working with a small number of
+                  clients
+                </Text>
               </VStack>
-            </MotionVStack>
-          </Grid>
+            </MotionBox>
+          </MotionVStack>
         </Container>
       </Box>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          WHO THIS IS FOR — 6-Item Grid
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={{ base: 24, lg: 32 }} bg={colors.white}>
-        <Container maxW="1200px" px={{ base: 6, md: 12 }}>
+      {/* ────────────────────────────────────────────
+          PROBLEM
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="white">
+        <Container maxW="600px" px={{ base: 6, md: 8 }}>
           <MotionVStack
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            spacing={16}
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={10}
           >
-            {/* Section header */}
-            <MotionBox
-              variants={fadeInUp}
-              textAlign="center"
-              maxW="3xl"
-              mx="auto"
-            >
-              <Text
-                fontSize="sm"
-                fontWeight="bold"
-                color={colors.gold}
-                textTransform="uppercase"
-                letterSpacing="widest"
-                mb={4}
-              >
-                Who This Is For
-              </Text>
+            <MotionBox variants={fadeInUp} textAlign="center">
               <Heading
                 as="h2"
-                fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+                fontSize={{ base: "28px", md: "40px" }}
                 fontWeight="800"
-                color={colors.navy}
-                lineHeight="1.2"
+                color="#111"
+                lineHeight="1.15"
               >
-                Built for High-Ticket Businesses
+                Getting Clients Shouldn&apos;t Be This Hard
               </Heading>
             </MotionBox>
 
-            {/* 6 Items Grid */}
-            <SimpleGrid columns={{ base: 2, md: 3 }} spacing={6} w="full">
+            <VStack spacing={5} align="start" w="full">
               {[
-                { icon: HiOutlineAcademicCap, title: "Coaches" },
-                { icon: BsPerson, title: "Consultants" },
-                { icon: BsBriefcase, title: "Agency Owners" },
-                { icon: BsBook, title: "Course Creators" },
-                { icon: BsMegaphone, title: "Community Builders" },
-                { icon: BsCode, title: "SaaS Founders" },
-              ].map((item, index) => (
-                <MotionBox key={index} variants={scaleIn}>
-                  <VStack
-                    spacing={4}
-                    p={8}
-                    bg={colors.softGray}
-                    rounded="2xl"
-                    _hover={{
-                      bg: colors.white,
-                      boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
-                    }}
-                    transition="all 0.3s"
+                "Cold email gets ignored",
+                "Ads are expensive and inconsistent",
+                "Content takes months to work",
+                "Referrals aren't predictable",
+              ].map((item, i) => (
+                <MotionBox key={i} variants={fadeInUp} w="full">
+                  <HStack spacing={4}>
+                    <Box w={2} h={2} rounded="full" bg="#ccc" flexShrink={0} />
+                    <Text fontSize="17px" color="#333" lineHeight="1.6">
+                      {item}
+                    </Text>
+                  </HStack>
+                </MotionBox>
+              ))}
+            </VStack>
+
+            <MotionBox variants={fadeInUp}>
+              <Text
+                fontSize="17px"
+                color="#555"
+                lineHeight="1.7"
+                textAlign="center"
+              >
+                Meanwhile, thousands of your ideal clients are already inside
+                Skool communities —{" "}
+                <Box as="span" fontWeight="700" color="#111">
+                  actively looking for solutions.
+                </Box>
+              </Text>
+            </MotionBox>
+          </MotionVStack>
+        </Container>
+      </Box>
+
+      {/* ────────────────────────────────────────────
+          OPPORTUNITY
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="#fafafa">
+        <Container maxW="800px" px={{ base: 6, md: 8 }}>
+          <MotionVStack
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={12}
+          >
+            <MotionBox
+              variants={fadeInUp}
+              textAlign="center"
+              maxW="600px"
+              mx="auto"
+            >
+              <Heading
+                as="h2"
+                fontSize={{ base: "28px", md: "40px" }}
+                fontWeight="800"
+                color="#111"
+                lineHeight="1.15"
+              >
+                Why Skool Is a Goldmine for High-Ticket Clients
+              </Heading>
+            </MotionBox>
+
+            <Grid
+              templateColumns={{ base: "1fr", md: "1fr 1fr" }}
+              gap={5}
+              w="full"
+            >
+              {[
+                "Members pay monthly — they're serious",
+                "They're actively learning and investing",
+                "Direct access via DMs (no gatekeepers)",
+                "Almost no competition vs email / LinkedIn",
+              ].map((item, i) => (
+                <MotionBox key={i} variants={fadeInUp}>
+                  <HStack
+                    spacing={3}
+                    bg="white"
+                    p={5}
+                    rounded="xl"
+                    border="1px solid"
+                    borderColor="#eee"
                   >
-                    <Icon as={item.icon} boxSize={10} color={colors.navy} />
-                    <Text fontWeight="bold" color={colors.navy}>
+                    <Icon
+                      as={IoCheckmarkCircle}
+                      color="#22c55e"
+                      boxSize={5}
+                      flexShrink={0}
+                    />
+                    <Text fontSize="15px" fontWeight="500" color="#222">
+                      {item}
+                    </Text>
+                  </HStack>
+                </MotionBox>
+              ))}
+            </Grid>
+          </MotionVStack>
+        </Container>
+      </Box>
+
+      {/* ────────────────────────────────────────────
+          PROCESS
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="white">
+        <Container maxW="900px" px={{ base: 6, md: 8 }}>
+          <MotionVStack
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={14}
+          >
+            <MotionBox variants={fadeInUp} textAlign="center">
+              <Heading
+                as="h2"
+                fontSize={{ base: "28px", md: "40px" }}
+                fontWeight="800"
+                color="#111"
+                lineHeight="1.15"
+              >
+                How We Turn Conversations Into Calls
+              </Heading>
+            </MotionBox>
+
+            <SimpleGrid
+              columns={{ base: 1, md: 2, lg: 4 }}
+              spacing={5}
+              w="full"
+            >
+              {[
+                {
+                  step: "01",
+                  title: "Find Your Buyers",
+                  desc: "We identify Skool communities filled with your ideal clients.",
+                },
+                {
+                  step: "02",
+                  title: "Start Conversations",
+                  desc: "We send personalized messages that feel natural and relevant.",
+                },
+                {
+                  step: "03",
+                  title: "Follow Up",
+                  desc: "We handle replies and continue conversations so no lead is lost.",
+                },
+                {
+                  step: "04",
+                  title: "Book Calls",
+                  desc: "Qualified prospects are booked directly onto your calendar.",
+                },
+              ].map((item, i) => (
+                <MotionBox key={i} variants={fadeInUp}>
+                  <Box
+                    bg="#fafafa"
+                    rounded="xl"
+                    p={6}
+                    h="full"
+                    border="1px solid"
+                    borderColor="#eee"
+                  >
+                    <Text fontSize="13px" fontWeight="700" color="#aaa" mb={3}>
+                      Step {item.step}
+                    </Text>
+                    <Text
+                      fontSize="17px"
+                      fontWeight="700"
+                      color="#111"
+                      mb={2}
+                      lineHeight="1.3"
+                    >
                       {item.title}
                     </Text>
-                  </VStack>
+                    <Text fontSize="14px" color="#666" lineHeight="1.6">
+                      {item.desc}
+                    </Text>
+                  </Box>
                 </MotionBox>
               ))}
             </SimpleGrid>
@@ -1074,327 +332,175 @@ export default function LandingPage() {
         </Container>
       </Box>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          PRICING SECTION — Premium Cards
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={{ base: 24, lg: 32 }} bg={colors.softGray}>
-        <Container maxW="1300px" px={{ base: 6, md: 12 }}>
+      {/* ────────────────────────────────────────────
+          RESULTS
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="#fafafa">
+        <Container maxW="600px" px={{ base: 6, md: 8 }}>
           <MotionVStack
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            spacing={16}
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={6}
+            textAlign="center"
           >
-            {/* Section header */}
-            <MotionBox
-              variants={fadeInUp}
-              textAlign="center"
-              maxW="3xl"
-              mx="auto"
-            >
-              <Text
-                fontSize="sm"
-                fontWeight="bold"
-                color={colors.gold}
-                textTransform="uppercase"
-                letterSpacing="widest"
-                mb={4}
-              >
-                Pricing
-              </Text>
+            <MotionBox variants={fadeInUp}>
               <Heading
                 as="h2"
-                fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+                fontSize={{ base: "28px", md: "36px" }}
                 fontWeight="800"
-                color={colors.navy}
+                color="#111"
                 lineHeight="1.2"
+                mb={4}
               >
-                Invest in Predictable Growth
+                What You Can Expect
               </Heading>
             </MotionBox>
 
-            {/* Pricing Cards */}
+            <MotionBox variants={fadeInUp}>
+              <Box
+                bg="white"
+                rounded="2xl"
+                p={{ base: 10, md: 14 }}
+                border="1px solid"
+                borderColor="#eee"
+              >
+                <Text
+                  fontSize={{ base: "64px", md: "80px" }}
+                  fontWeight="800"
+                  color="#111"
+                  lineHeight="1"
+                  mb={2}
+                >
+                  10–30
+                </Text>
+                <Text
+                  fontSize={{ base: "18px", md: "22px" }}
+                  fontWeight="600"
+                  color="#333"
+                  mb={1}
+                >
+                  Qualified Sales Calls Per Month
+                </Text>
+                <Text fontSize="16px" color="#888" fontWeight="500">
+                  From Skool
+                </Text>
+
+                <Box mt={8} pt={6} borderTop="1px solid" borderColor="#eee">
+                  <Text fontSize="15px" color="#666" lineHeight="1.7">
+                    If your offer is already converting, this typically turns
+                    into{" "}
+                    <Box as="span" fontWeight="700" color="#111">
+                      2–6 new clients per month
+                    </Box>
+                    .
+                  </Text>
+                </Box>
+
+                <Text fontSize="13px" color="#aaa" mt={4}>
+                  Best suited for offers priced at $1,000+
+                </Text>
+              </Box>
+            </MotionBox>
+          </MotionVStack>
+        </Container>
+      </Box>
+
+      {/* ────────────────────────────────────────────
+          QUALIFICATION
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="white">
+        <Container maxW="800px" px={{ base: 6, md: 8 }}>
+          <MotionVStack
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={12}
+          >
+            <MotionBox variants={fadeInUp} textAlign="center">
+              <Heading
+                as="h2"
+                fontSize={{ base: "28px", md: "40px" }}
+                fontWeight="800"
+                color="#111"
+                lineHeight="1.15"
+              >
+                Is This For You?
+              </Heading>
+            </MotionBox>
+
             <Grid
-              templateColumns={{ base: "1fr", lg: "repeat(3, 1fr)" }}
-              gap={{ base: 8, lg: 6 }}
+              templateColumns={{ base: "1fr", md: "1fr 1fr" }}
+              gap={6}
               w="full"
-              alignItems="stretch"
             >
-              {/* Growth Plan */}
               <MotionBox variants={fadeInUp}>
                 <Box
-                  bg={colors.white}
-                  rounded="3xl"
-                  p={8}
+                  bg="#fafafa"
+                  rounded="xl"
+                  p={7}
                   h="full"
                   border="1px solid"
-                  borderColor="gray.200"
-                  boxShadow="0 4px 20px rgba(0,0,0,0.04)"
-                  _hover={{
-                    boxShadow: "0 20px 40px rgba(0,0,0,0.08)",
-                    transform: "translateY(-4px)",
-                  }}
-                  transition="all 0.3s"
+                  borderColor="#eee"
                 >
-                  <VStack align="start" spacing={6} h="full">
-                    <Box>
-                      <Text
-                        fontSize="lg"
-                        fontWeight="bold"
-                        color="gray.500"
-                        mb={2}
-                      >
-                        Growth
-                      </Text>
-                      <HStack align="end" spacing={1}>
-                        <Text
-                          fontSize="5xl"
-                          fontWeight="800"
-                          color={colors.navy}
-                        >
-                          $1,500
-                        </Text>
-                        <Text fontSize="lg" color="gray.500" pb={2}>
-                          /mo
+                  <Text fontSize="15px" fontWeight="700" color="#111" mb={5}>
+                    This is for you if you…
+                  </Text>
+                  <VStack spacing={4} align="start">
+                    {[
+                      "Sell a $1,000+ offer",
+                      "Need more consistent leads",
+                      "Want a new channel (without ads)",
+                      "Are already closing or ready to",
+                    ].map((item, i) => (
+                      <HStack key={i} spacing={3}>
+                        <Icon
+                          as={IoCheckmarkCircle}
+                          color="#22c55e"
+                          boxSize={5}
+                          flexShrink={0}
+                        />
+                        <Text fontSize="15px" color="#333">
+                          {item}
                         </Text>
                       </HStack>
-                      <Text color="gray.600" mt={2} fontSize="sm">
-                        For businesses starting with Skool outreach
-                      </Text>
-                    </Box>
-
-                    <Box w="full" h="1px" bg="gray.100" />
-
-                    <VStack spacing={4} align="start" w="full" flex={1}>
-                      {[
-                        "2,000 personalized DMs/mo",
-                        "3-stage follow-up sequence",
-                        "Custom scripts",
-                        "Weekly reporting",
-                        "Dedicated support",
-                      ].map((feature, index) => (
-                        <HStack key={index} spacing={3}>
-                          <Icon
-                            as={IoCheckmarkCircle}
-                            boxSize={5}
-                            color="green.500"
-                          />
-                          <Text color="gray.700" fontSize="sm">
-                            {feature}
-                          </Text>
-                        </HStack>
-                      ))}
-                    </VStack>
-
-                    <Button
-                      w="full"
-                      size="lg"
-                      h={14}
-                      bg={colors.navy}
-                      color={colors.white}
-                      fontWeight="bold"
-                      rounded="full"
-                      _hover={{ bg: "#0d2240" }}
-                    >
-                      Get Started
-                    </Button>
+                    ))}
                   </VStack>
                 </Box>
               </MotionBox>
 
-              {/* Scale Plan — Featured */}
               <MotionBox variants={fadeInUp}>
                 <Box
-                  bg={`linear-gradient(145deg, ${colors.navy} 0%, #0d2240 100%)`}
-                  rounded="3xl"
-                  p={8}
-                  h="full"
-                  position="relative"
-                  overflow="hidden"
-                  transform={{ lg: "scale(1.05)" }}
-                  zIndex={2}
-                  boxShadow="0 30px 60px rgba(10, 26, 47, 0.3)"
-                >
-                  {/* Glow */}
-                  <Box
-                    position="absolute"
-                    top={-20}
-                    right={-20}
-                    w="200px"
-                    h="200px"
-                    bg={`radial-gradient(circle, ${colors.gold}40 0%, transparent 60%)`}
-                  />
-
-                  {/* Popular badge */}
-                  <Box
-                    position="absolute"
-                    top={6}
-                    right={6}
-                    bg={colors.gold}
-                    color={colors.navy}
-                    px={3}
-                    py={1}
-                    rounded="full"
-                    fontSize="xs"
-                    fontWeight="bold"
-                  >
-                    MOST POPULAR
-                  </Box>
-
-                  <VStack
-                    align="start"
-                    spacing={6}
-                    h="full"
-                    position="relative"
-                    zIndex={1}
-                  >
-                    <Box>
-                      <Text
-                        fontSize="lg"
-                        fontWeight="bold"
-                        color={colors.gold}
-                        mb={2}
-                      >
-                        Scale
-                      </Text>
-                      <HStack align="end" spacing={1}>
-                        <Text
-                          fontSize="5xl"
-                          fontWeight="800"
-                          color={colors.white}
-                        >
-                          $2,500
-                        </Text>
-                        <Text fontSize="lg" color="gray.400" pb={2}>
-                          /mo
-                        </Text>
-                      </HStack>
-                      <Text color="gray.400" mt={2} fontSize="sm">
-                        For businesses ready to scale aggressively
-                      </Text>
-                    </Box>
-
-                    <Box w="full" h="1px" bg="whiteAlpha.200" />
-
-                    <VStack spacing={4} align="start" w="full" flex={1}>
-                      {[
-                        "5,000 personalized DMs/mo",
-                        "5-stage follow-up sequence",
-                        "Conversation management",
-                        "Call booking included",
-                        "A/B script testing",
-                        "Priority support",
-                      ].map((feature, index) => (
-                        <HStack key={index} spacing={3}>
-                          <Icon
-                            as={IoCheckmarkCircle}
-                            boxSize={5}
-                            color={colors.gold}
-                          />
-                          <Text color="gray.300" fontSize="sm">
-                            {feature}
-                          </Text>
-                        </HStack>
-                      ))}
-                    </VStack>
-
-                    <Button
-                      w="full"
-                      size="lg"
-                      h={14}
-                      bg={colors.gold}
-                      color={colors.navy}
-                      fontWeight="bold"
-                      rounded="full"
-                      _hover={{ bg: "#e5c04a", transform: "translateY(-2px)" }}
-                      transition="all 0.3s"
-                    >
-                      Get Started
-                    </Button>
-                  </VStack>
-                </Box>
-              </MotionBox>
-
-              {/* Elite Plan */}
-              <MotionBox variants={fadeInUp}>
-                <Box
-                  bg={colors.white}
-                  rounded="3xl"
-                  p={8}
+                  bg="#fafafa"
+                  rounded="xl"
+                  p={7}
                   h="full"
                   border="1px solid"
-                  borderColor="gray.200"
-                  boxShadow="0 4px 20px rgba(0,0,0,0.04)"
-                  _hover={{
-                    boxShadow: "0 20px 40px rgba(0,0,0,0.08)",
-                    transform: "translateY(-4px)",
-                  }}
-                  transition="all 0.3s"
+                  borderColor="#eee"
                 >
-                  <VStack align="start" spacing={6} h="full">
-                    <Box>
-                      <Text
-                        fontSize="lg"
-                        fontWeight="bold"
-                        color="gray.500"
-                        mb={2}
-                      >
-                        Elite
-                      </Text>
-                      <HStack align="end" spacing={1}>
-                        <Text
-                          fontSize="5xl"
-                          fontWeight="800"
-                          color={colors.navy}
-                        >
-                          $4,000
-                        </Text>
-                        <Text fontSize="lg" color="gray.500" pb={2}>
-                          /mo
+                  <Text fontSize="15px" fontWeight="700" color="#111" mb={5}>
+                    This is NOT for you if…
+                  </Text>
+                  <VStack spacing={4} align="start">
+                    {[
+                      "You're a beginner without an offer",
+                      "You sell low-ticket (< $1,000)",
+                      "You're not ready to take sales calls",
+                    ].map((item, i) => (
+                      <HStack key={i} spacing={3}>
+                        <Icon
+                          as={IoCloseCircle}
+                          color="#ccc"
+                          boxSize={5}
+                          flexShrink={0}
+                        />
+                        <Text fontSize="15px" color="#666">
+                          {item}
                         </Text>
                       </HStack>
-                      <Text color="gray.600" mt={2} fontSize="sm">
-                        Full white-glove done-for-you service
-                      </Text>
-                    </Box>
-
-                    <Box w="full" h="1px" bg="gray.100" />
-
-                    <VStack spacing={4} align="start" w="full" flex={1}>
-                      {[
-                        "10,000+ personalized DMs/mo",
-                        "Unlimited follow-up sequences",
-                        "Full conversation management",
-                        "Sales call qualification",
-                        "Weekly strategy calls",
-                        "Dedicated account manager",
-                      ].map((feature, index) => (
-                        <HStack key={index} spacing={3}>
-                          <Icon
-                            as={IoCheckmarkCircle}
-                            boxSize={5}
-                            color="green.500"
-                          />
-                          <Text color="gray.700" fontSize="sm">
-                            {feature}
-                          </Text>
-                        </HStack>
-                      ))}
-                    </VStack>
-
-                    <Button
-                      w="full"
-                      size="lg"
-                      h={14}
-                      bg={colors.navy}
-                      color={colors.white}
-                      fontWeight="bold"
-                      rounded="full"
-                      _hover={{ bg: "#0d2240" }}
-                    >
-                      Get Started
-                    </Button>
+                    ))}
                   </VStack>
                 </Box>
               </MotionBox>
@@ -1403,269 +509,308 @@ export default function LandingPage() {
         </Container>
       </Box>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          GUARANTEE SECTION — Full Width
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box
-        py={{ base: 20, lg: 24 }}
-        bg={colors.navy}
-        position="relative"
-        overflow="hidden"
-      >
-        {/* Glow */}
-        <Box
-          position="absolute"
-          top="50%"
-          left="50%"
-          transform="translate(-50%, -50%)"
-          w="600px"
-          h="600px"
-          bg={`radial-gradient(circle, ${colors.gold}15 0%, transparent 50%)`}
-        />
-
-        <Container
-          maxW="900px"
-          px={{ base: 6, md: 12 }}
-          position="relative"
-          zIndex={1}
-        >
-          <MotionVStack
+      {/* ────────────────────────────────────────────
+          MICRO CTA
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 16, lg: 20 }} bg="#fafafa">
+        <Container maxW="600px" px={{ base: 6, md: 8 }}>
+          <MotionBox
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            spacing={8}
+            viewport={{ once: true, margin: "-80px" }}
+            variants={fadeInUp}
             textAlign="center"
           >
-            <MotionBox variants={scaleIn}>
-              <Box
-                w={20}
-                h={20}
-                rounded="full"
-                bg={`${colors.gold}20`}
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                mx="auto"
-              >
-                <Icon as={IoShieldCheckmark} boxSize={10} color={colors.gold} />
-              </Box>
-            </MotionBox>
-
-            <MotionBox variants={fadeInUp}>
-              <Heading
-                as="h2"
-                fontSize={{ base: "2xl", md: "4xl", lg: "5xl" }}
-                fontWeight="800"
-                color={colors.white}
-                lineHeight="1.2"
-              >
-                Our Guarantee: Results or We Work Free
-              </Heading>
-            </MotionBox>
-
-            <MotionBox variants={fadeInUp}>
-              <Text
-                fontSize={{ base: "lg", md: "xl" }}
-                color="gray.400"
-                maxW="600px"
-                mx="auto"
-              >
-                If we don&apos;t book at least 10 qualified calls in your first
-                60 days, we&apos;ll keep working for free until we do.
-              </Text>
-            </MotionBox>
-          </MotionVStack>
+            <Text
+              fontSize={{ base: "20px", md: "24px" }}
+              fontWeight="700"
+              color="#111"
+              mb={6}
+            >
+              Want to see how this would work for your specific offer?
+            </Text>
+            <Button
+              as="a"
+              href={CAL_LINK}
+              h={14}
+              px={10}
+              bg="#111"
+              color="white"
+              fontSize="md"
+              fontWeight="bold"
+              rounded="xl"
+              _hover={{
+                bg: "#222",
+                transform: "translateY(-2px)",
+                boxShadow: "0 12px 24px rgba(0,0,0,0.12)",
+              }}
+              transition="all 0.2s"
+              boxShadow="0 4px 12px rgba(0,0,0,0.08)"
+              rightIcon={<BsArrowRight />}
+            >
+              Book a Call
+            </Button>
+            <Text fontSize="13px" color="#999" mt={3}>
+              Takes 2 minutes to book
+            </Text>
+          </MotionBox>
         </Container>
       </Box>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          FINAL CTA SECTION
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={{ base: 24, lg: 32 }} bg={colors.white} position="relative">
-        {/* Subtle gradient */}
-        <Box
-          position="absolute"
-          inset={0}
-          bg={`linear-gradient(180deg, ${colors.white} 0%, ${colors.softGray} 100%)`}
-        />
-
-        <Container
-          maxW="800px"
-          px={{ base: 6, md: 12 }}
-          position="relative"
-          zIndex={1}
-        >
+      {/* ────────────────────────────────────────────
+          PRICING
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="white">
+        <Container maxW="700px" px={{ base: 6, md: 8 }}>
           <MotionVStack
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            spacing={8}
-            textAlign="center"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={12}
           >
-            <MotionBox variants={fadeInUp}>
+            <MotionBox variants={fadeInUp} textAlign="center">
               <Heading
                 as="h2"
-                fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+                fontSize={{ base: "28px", md: "40px" }}
                 fontWeight="800"
-                color={colors.navy}
-                lineHeight="1.2"
+                color="#111"
+                lineHeight="1.15"
               >
-                Ready to Fill Your Calendar with
-                <br />
-                <Box as="span" color={colors.gold}>
-                  Qualified Calls?
-                </Box>
+                Simple, Performance-Focused Pricing
               </Heading>
             </MotionBox>
 
-            <MotionBox variants={fadeInUp}>
-              <Text
-                fontSize={{ base: "lg", md: "xl" }}
-                color="gray.600"
-                maxW="500px"
-              >
-                Join the businesses already using Skool communities as their
-                secret weapon for predictable growth.
-              </Text>
-            </MotionBox>
-
-            <MotionBox variants={fadeInUp} pt={4}>
-              <Button
-                size="lg"
-                h={18}
-                py={8}
-                px={12}
-                bg={`linear-gradient(135deg, ${colors.navy} 0%, #1e3a5f 100%)`}
-                color={colors.white}
-                fontSize="lg"
-                fontWeight="bold"
-                rounded="full"
-                _hover={{
-                  transform: "translateY(-3px) scale(1.02)",
-                  boxShadow: `0 25px 50px rgba(10, 26, 47, 0.3), 0 0 0 4px ${colors.gold}30`,
-                }}
-                transition="all 0.3s"
-                boxShadow={`0 15px 40px rgba(10, 26, 47, 0.2)`}
-                rightIcon={<BsArrowRight />}
-              >
-                Book Your Strategy Call
-              </Button>
-            </MotionBox>
-          </MotionVStack>
-        </Container>
-      </Box>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          FOOTER — 3 Column
-      ═══════════════════════════════════════════════════════════════════ */}
-      <Box py={16} bg={colors.navy}>
-        <Container maxW="1200px" px={{ base: 6, md: 12 }}>
-          <Grid
-            templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }}
-            gap={12}
-          >
-            {/* Brand */}
-            <VStack align={{ base: "center", md: "start" }} spacing={4}>
-              <Heading
-                as="h3"
-                fontSize="xl"
-                fontWeight="bold"
-                color={colors.white}
-              >
-                Pipeline
-              </Heading>
-              <Text
-                color="gray.500"
-                fontSize="sm"
-                maxW="250px"
-                textAlign={{ base: "center", md: "left" }}
-              >
-                The #1 Skool lead acquisition agency. Turning communities into
-                clients.
-              </Text>
-            </VStack>
-
-            {/* Links */}
-            <VStack align={{ base: "center", md: "start" }} spacing={4}>
-              <Text
-                fontWeight="bold"
-                color="gray.400"
-                fontSize="sm"
-                textTransform="uppercase"
-                letterSpacing="wide"
-              >
-                Company
-              </Text>
-              <VStack align={{ base: "center", md: "start" }} spacing={2}>
-                {["About", "How It Works", "Pricing", "Contact"].map((link) => (
-                  <Link
-                    key={link}
-                    color="gray.500"
-                    fontSize="sm"
-                    _hover={{ color: colors.gold }}
+            <Grid
+              templateColumns={{ base: "1fr", md: "1fr 1fr" }}
+              gap={5}
+              w="full"
+            >
+              {/* Test Month */}
+              <MotionBox variants={fadeInUp}>
+                <Box
+                  bg="white"
+                  rounded="xl"
+                  p={7}
+                  h="full"
+                  border="2px solid"
+                  borderColor="#111"
+                  position="relative"
+                >
+                  <Box
+                    position="absolute"
+                    top={-3}
+                    left="50%"
+                    transform="translateX(-50%)"
+                    bg="#111"
+                    color="white"
+                    px={3}
+                    py={1}
+                    rounded="full"
+                    fontSize="11px"
+                    fontWeight="700"
+                    letterSpacing="0.02em"
                   >
-                    {link}
-                  </Link>
-                ))}
+                    MOST START HERE
+                  </Box>
+                  <VStack spacing={4} pt={2}>
+                    <Text fontSize="14px" fontWeight="600" color="#888">
+                      Test Month
+                    </Text>
+                    <Text
+                      fontSize={{ base: "40px", md: "48px" }}
+                      fontWeight="800"
+                      color="#111"
+                      lineHeight="1"
+                    >
+                      $500
+                    </Text>
+                    <Text fontSize="14px" color="#666" fontWeight="500">
+                      (test month)
+                    </Text>
+                    <Text fontSize="14px" color="#888" textAlign="center">
+                      Try it risk-free — no long-term commitment
+                    </Text>
+                  </VStack>
+                </Box>
+              </MotionBox>
+
+              {/* Ongoing */}
+              <MotionBox variants={fadeInUp}>
+                <Box
+                  bg="#fafafa"
+                  rounded="xl"
+                  p={7}
+                  h="full"
+                  border="1px solid"
+                  borderColor="#eee"
+                >
+                  <VStack spacing={4}>
+                    <Text fontSize="14px" fontWeight="600" color="#888">
+                      Ongoing
+                    </Text>
+                    <Text
+                      fontSize={{ base: "40px", md: "48px" }}
+                      fontWeight="800"
+                      color="#111"
+                      lineHeight="1"
+                    >
+                      $1,500
+                    </Text>
+                    <Text fontSize="14px" color="#666" fontWeight="500">
+                      /month (ongoing)
+                    </Text>
+                    <Text fontSize="14px" color="#888" textAlign="center">
+                      If it works, continue and scale
+                    </Text>
+                  </VStack>
+                </Box>
+              </MotionBox>
+            </Grid>
+
+            <MotionBox variants={fadeInUp}>
+              <VStack spacing={1}>
+                <Text fontSize="13px" color="#aaa" textAlign="center">
+                  Cancel anytime. No long-term contracts.
+                </Text>
+                <Text fontSize="13px" color="#aaa" textAlign="center">
+                  Most clients see traction within the first 2–3 weeks.
+                </Text>
               </VStack>
-            </VStack>
+            </MotionBox>
+          </MotionVStack>
+        </Container>
+      </Box>
 
-            {/* Social */}
-            <VStack align={{ base: "center", md: "start" }} spacing={4}>
-              <Text
-                fontWeight="bold"
-                color="gray.400"
-                fontSize="sm"
-                textTransform="uppercase"
-                letterSpacing="wide"
-              >
-                Connect
-              </Text>
-              <HStack spacing={4}>
-                <Link _hover={{ color: colors.gold }}>
-                  <Icon as={IoLogoTwitter} boxSize={5} color="gray.500" />
-                </Link>
-                <Link _hover={{ color: colors.gold }}>
-                  <Icon as={IoLogoLinkedin} boxSize={5} color="gray.500" />
-                </Link>
-                <Link _hover={{ color: colors.gold }}>
-                  <Icon as={IoMail} boxSize={5} color="gray.500" />
-                </Link>
-              </HStack>
-            </VStack>
-          </Grid>
-
-          {/* Bottom bar */}
-          <Box
-            mt={12}
-            pt={8}
-            borderTop="1px solid"
-            borderColor="whiteAlpha.100"
+      {/* ────────────────────────────────────────────
+          GUARANTEE
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 20, lg: 28 }} bg="#fafafa">
+        <Container maxW="600px" px={{ base: 6, md: 8 }}>
+          <MotionBox
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={fadeInUp}
           >
-            <HStack justify="space-between" flexWrap="wrap" gap={4}>
-              <Text color="gray.600" fontSize="sm">
-                © 2024 Pipeline. All rights reserved.
+            <Box
+              bg="white"
+              rounded="2xl"
+              p={{ base: 10, md: 14 }}
+              textAlign="center"
+              border="1px solid"
+              borderColor="#eee"
+            >
+              <Text fontSize="28px" mb={5}>
+                🛡️
               </Text>
-              <HStack spacing={6}>
-                <Link
-                  color="gray.600"
-                  fontSize="sm"
-                  _hover={{ color: colors.gold }}
+              <Text
+                fontSize={{ base: "22px", md: "28px" }}
+                fontWeight="800"
+                color="#111"
+                lineHeight="1.3"
+                mb={4}
+              >
+                Low Risk. High Upside.
+              </Text>
+              <Text
+                fontSize="16px"
+                color="#555"
+                lineHeight="1.8"
+                maxW="440px"
+                mx="auto"
+              >
+                If we don&apos;t generate traction in the first 30 days,
+                I&apos;ll keep working with you personally at no extra cost
+                until we do — no risk on your side.
+              </Text>
+            </Box>
+          </MotionBox>
+        </Container>
+      </Box>
+
+      {/* ────────────────────────────────────────────
+          FINAL CTA
+      ──────────────────────────────────────────── */}
+      <Box as="section" py={{ base: 24, lg: 32 }} bg="white">
+        <Container maxW="600px" px={{ base: 6, md: 8 }}>
+          <MotionVStack
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            spacing={8}
+            textAlign="center"
+          >
+            <MotionBox variants={fadeInUp}>
+              <Heading
+                as="h2"
+                fontSize={{ base: "32px", md: "44px" }}
+                fontWeight="800"
+                color="#111"
+                lineHeight="1.12"
+              >
+                Ready to Turn Skool Into a Client Machine?
+              </Heading>
+            </MotionBox>
+
+            <MotionBox variants={fadeInUp}>
+              <Text fontSize="17px" color="#555" lineHeight="1.7">
+                Let&apos;s map out how this would work for your offer — and how
+                you could start getting clients from Skool.
+              </Text>
+            </MotionBox>
+
+            <MotionBox variants={fadeInUp}>
+              <VStack spacing={3}>
+                <Button
+                  as="a"
+                  href={CAL_LINK}
+                  h={14}
+                  px={10}
+                  bg="#111"
+                  color="white"
+                  fontSize="md"
+                  fontWeight="bold"
+                  rounded="xl"
+                  _hover={{
+                    bg: "#222",
+                    transform: "translateY(-2px)",
+                    boxShadow: "0 12px 24px rgba(0,0,0,0.12)",
+                  }}
+                  transition="all 0.2s"
+                  boxShadow="0 4px 12px rgba(0,0,0,0.08)"
+                  rightIcon={<BsArrowRight />}
                 >
-                  Privacy
-                </Link>
-                <Link
-                  color="gray.600"
-                  fontSize="sm"
-                  _hover={{ color: colors.gold }}
-                >
-                  Terms
-                </Link>
-              </HStack>
-            </HStack>
-          </Box>
+                  Book a Call
+                </Button>
+                <Text fontSize="13px" color="#999">
+                  Takes 2 minutes to book
+                </Text>
+                <Text fontSize="13px" color="#aaa" fontStyle="italic" mt={1}>
+                  Limited spots — currently working with a small number of
+                  clients
+                </Text>
+              </VStack>
+            </MotionBox>
+          </MotionVStack>
+        </Container>
+      </Box>
+
+      {/* ────────────────────────────────────────────
+          FOOTER
+      ──────────────────────────────────────────── */}
+      <Box
+        as="footer"
+        py={8}
+        bg="white"
+        borderTop="1px solid"
+        borderColor="#eee"
+      >
+        <Container maxW="700px" px={{ base: 6, md: 8 }}>
+          <Text fontSize="13px" color="#bbb" textAlign="center">
+            © {new Date().getFullYear()} Konvo. All rights reserved.
+          </Text>
         </Container>
       </Box>
     </Box>

@@ -6,11 +6,12 @@ export default function Home() {
     <>
       <Head>
         <title>
-          DFY Outreach Agency - Done-For-You Skool Member Acquisition
+          Konvo — Get 10–30 Qualified Sales Calls Per Month From Skool
+          Communities
         </title>
         <meta
           name="description"
-          content="AI-personalized outreach that fills your Skool with qualified members — without you sending a single message."
+          content="We start conversations with high-intent buyers inside Skool and book calls directly on your calendar — so you can focus on closing."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
